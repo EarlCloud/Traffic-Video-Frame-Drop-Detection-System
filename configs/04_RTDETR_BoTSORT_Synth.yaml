@@ -1,0 +1,24 @@
+experiment_name: "04_RTDETR_BoTSORT_Synth"
+mode: "synthetic"
+paths:
+  weights_dir: "data/weights"
+data:
+  video_path: "data/videos/input.webm"
+  clip_start: 0
+  clip_end: 400
+  cache_dir: "data/cache"
+detector:
+  type: "ultralytics"
+  model_name: "rtdetr-l.pt" # 使用 Large 版本作为精度上限，如果显存不够改用 rtdetr-x.pt 或 rtdetr-l.pt
+  conf_thres: 0.5
+  device: "cuda"
+tracker:
+  type: "botsort"
+  reid_weights_name: "osnet_x0_25_msmt17.pt"
+analysis:
+  window_size: 7
+  threshold_ratio: 1.5
+  min_objects: 1
+simulation:
+  drop_rate: 0.1
+  seed: 42

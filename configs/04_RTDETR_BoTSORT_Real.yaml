@@ -1,0 +1,22 @@
+experiment_name: "04_RTDETR_BoTSORT_Real"
+mode: "real"
+paths:
+  weights_dir: "data/weights"
+data:
+  video_path: "data/videos/跳帧3.mp4"
+  gt_file: "data/gt/跳帧3.txt"
+  clip_start: 0
+  clip_end: 500
+  cache_dir: "data/cache"
+detector:
+  type: "ultralytics"
+  model_name: "rtdetr-l.pt"
+  conf_thres: 0.5
+  device: "cuda"
+tracker:
+  type: "botsort"
+  reid_weights_name: "osnet_x0_25_msmt17.pt"
+analysis:
+  window_size: 7
+  threshold_ratio: 1.5
+  min_objects: 1

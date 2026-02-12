@@ -1,0 +1,48 @@
+# configs/demo.yaml
+
+# 实验名称 (结果会保存在 runs/此名称 下)
+experiment_name: "YOLO11_ByteTrack_Synthetic_Test"
+
+# 模式: 'synthetic' (模拟丢帧) 或 'real' (真实视频+GT文件)
+mode: "synthetic"
+
+paths:
+  # [新增] 统一存放权重的文件夹
+  weights_dir: "data/weights"
+
+data:
+  # 视频路径 (请修改为你实际的视频路径)
+  video_path: "data/videos/input.webm" 
+  # 真实模式下的GT文件 (仅在 mode=real 时需要)
+  gt_file: "data/gt/video_01_gt.txt"
+  # 截取视频的前多少帧进行实验 (设为 null 则跑全量)
+  clip_start: 0
+  clip_end: 400
+  cache_dir: "data/cache"
+
+detector:
+  # 类型: 'ultralytics' (YOLO/RT-DETR) 或 'torchvision' (Faster-RCNN)
+  type: "ultralytics"
+  # 模型名称 (会自动下载)
+  model_name: "yolo11m.pt" 
+  conf_thres: 0.5
+  device: "cuda"
+
+tracker:
+  # 类型: 'iou' (Baseline), 'bytetrack', 'botsort', 'deepocsort'
+  type: "bytetrack"
+  # 如果使用 DeepSORT/BoT-SORT，需要指定 ReID 模型权重
+  # reid_weights: "osnet_x0_25_msmt17.pt"
+  # reid_weights_name: "osnet_x0_25_msmt17.pt"
+
+analysis:
+  # 滑动窗口大小 (前后参考帧数)
+  window_size: 5
+  # 判定阈值 (当前位移是平均位移的多少倍算异常)
+  threshold_ratio: 1.3
+  min_objects: 1
+
+simulation:
+  # 仅在 mode=synthetic 时生效
+  drop_rate: 0.1  # 丢弃 10% 的帧
+  seed: 42

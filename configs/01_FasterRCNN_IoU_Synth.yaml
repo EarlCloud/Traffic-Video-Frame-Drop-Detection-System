@@ -1,0 +1,24 @@
+experiment_name: "01_Baseline_FasterRCNN_IoU_Synth"
+mode: "synthetic"
+paths:
+  weights_dir: "data/weights"
+data:
+  video_path: "data/videos/input.webm"
+  clip_start: 0
+  clip_end: 400
+  cache_dir: "data/cache"
+detector:
+  type: "torchvision"
+  model_name: "fasterrcnn_resnet50_fpn"
+  conf_thres: 0.5
+  device: "cuda"
+tracker:
+  type: "iou"
+  iou_threshold: 0.5
+analysis:
+  window_size: 7
+  threshold_ratio: 1.5
+  min_objects: 1
+simulation:
+  drop_rate: 0.1
+  seed: 42

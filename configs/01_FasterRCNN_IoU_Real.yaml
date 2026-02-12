@@ -1,0 +1,22 @@
+experiment_name: "01_Baseline_FasterRCNN_IoU_Real"
+mode: "real"
+paths:
+  weights_dir: "data/weights"
+data:
+  video_path: "data/videos/跳帧3.mp4"
+  gt_file: "data/gt/跳帧3.txt"
+  clip_start: 0
+  clip_end: 500  # 选取前500帧，正好覆盖密集的跳帧区域
+  cache_dir: "data/cache"
+detector:
+  type: "torchvision"
+  model_name: "fasterrcnn_resnet50_fpn"
+  conf_thres: 0.5
+  device: "cuda"
+tracker:
+  type: "iou"
+  iou_threshold: 0.5
+analysis:
+  window_size: 7
+  threshold_ratio: 1.5
+  min_objects: 1

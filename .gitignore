@@ -1,0 +1,8 @@
+data/
+runs/
+.vscode/
+标注视频实验结果与分析.docx
+标注视频实验结果与分析.pdf
+标注视频实验结果与分析.md
+src/__pychache__/
+__pycache__/
